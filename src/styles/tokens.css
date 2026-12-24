@@ -1,0 +1,95 @@
+/* Graphite with a green cast, plus one marigold. Marigold is only for "you can act here" or "this is on". */
+:root {
+  color-scheme: light;
+  --plane: #e9ecea;
+  --surface: #ffffff;
+  --sunken: #f3f5f4;
+  --hover: #edf0ee;
+  --line: #dce1de;
+  --line-strong: #bcc4c0;
+  --ink: #161a18;
+  --ink-2: #505a55;
+  --ink-3: #66706b;
+  --seg-on: #ffffff;
+  --accent: #ffc21a;
+  --accent-hover: #f5b400;
+  --accent-soft: #fff0c2;
+  --on-accent: #1c1604;
+  --focus: #161a18;
+
+  --good: #0a6b1c;
+  --good-soft: #dff3e2;
+  --warn: #7a5200;
+  --warn-soft: #ffefc7;
+  --bad: #b3261e;
+  --bad-soft: #fde4e1;
+
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --grid: #e6eae8;
+  --baseline: #bcc4c0;
+
+  --floor: #dfe4e1;
+  --floor-line: #ccd3cf;
+  --desk: #ffffff;
+  --desk-edge: #c5cdc9;
+
+  --lift: 0 1px 2px rgb(22 26 24 / 0.05);
+  --pop: 0 12px 32px -8px rgb(22 26 24 / 0.24), 0 2px 6px rgb(22 26 24 / 0.08);
+
+  --font: 'Schibsted Grotesk Variable', 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono Variable', Consolas, monospace;
+
+  --r-s: 6px;
+  --r-m: 10px;
+  --r-l: 14px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --rail: 232px;
+  --tabbar: 0px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --plane: #111413;
+  --surface: #1b1f1d;
+  --sunken: #151917;
+  --hover: #252a28;
+  --line: #2c3330;
+  --line-strong: #46504b;
+  --ink: #eef2f0;
+  --ink-2: #aab4af;
+  --ink-3: #8d9892;
+  --seg-on: #39413d;
+  --accent-hover: #ffd152;
+  --accent-soft: #3a300f;
+  --focus: #ffc21a;
+
+  --good: #6fd381;
+  --good-soft: #16301b;
+  --warn: #f5c451;
+  --warn-soft: #362b0d;
+  --bad: #ff948a;
+  --bad-soft: #3d1c19;
+
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --grid: #282e2b;
+  --baseline: #46504b;
+
+  --floor: #171b19;
+  --floor-line: #262c29;
+  --desk: #29302d;
+  --desk-edge: #3a433f;
+
+  --lift: none;
+  --pop: 0 16px 40px -8px rgb(0 0 0 / 0.6), 0 0 0 1px #2c3330;
+}
+
+@media (max-width: 860px) {
+  :root {
+    --tabbar: calc(60px + env(safe-area-inset-bottom));
+  }
+}

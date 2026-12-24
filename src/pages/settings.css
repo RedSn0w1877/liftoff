@@ -1,0 +1,405 @@
+/* One panel, split by hairlines. */
+.settings {
+  max-width: 680px;
+}
+.settings-panel {
+  padding: 0 24px;
+}
+.settings-panel > section {
+  padding: 26px 0 28px;
+}
+.settings-panel > section + section {
+  border-top: 1px solid var(--line);
+}
+.settings-lead {
+  margin-top: 4px;
+  max-width: 58ch;
+  color: var(--ink-2);
+  font-size: 14.5px;
+}
+.settings-lead a {
+  color: var(--ink);
+  font-weight: 550;
+}
+.settings-lead a svg {
+  display: inline;
+  margin-left: 3px;
+  vertical-align: -2px;
+}
+
+/* ---------- brains ---------- */
+.settings-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 18px;
+}
+.settings-pass {
+  position: relative;
+}
+.settings-pass .input {
+  padding-right: 50px;
+}
+.settings-pass .iconbtn {
+  position: absolute;
+  top: 50%;
+  right: 2px;
+  translate: 0 -50%;
+}
+.settings-test {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.settings-test .btn {
+  flex: none;
+}
+.settings-test p,
+.settings-reset p {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+  color: var(--ink-2);
+  font-size: 14.5px;
+  overflow-wrap: anywhere;
+}
+.settings-test p svg,
+.settings-reset p svg {
+  margin-top: 2px;
+}
+.settings-test p[data-step='works'],
+.settings-reset p {
+  color: var(--good);
+  font-weight: 550;
+}
+.settings-test p[data-step='problem'] {
+  color: var(--bad);
+  font-weight: 550;
+}
+.settings-spin {
+  animation: settings-spin 0.8s linear infinite;
+}
+@keyframes settings-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.settings-steps {
+  margin-top: 14px;
+  font-size: 14.5px;
+}
+.settings-steps summary {
+  width: fit-content;
+  padding: 8px 0;
+  border-radius: var(--r-s);
+  font-weight: 600;
+  cursor: pointer;
+}
+.settings-steps ol {
+  display: grid;
+  gap: 10px;
+  margin-top: 4px;
+  padding-left: 22px;
+  list-style: decimal;
+}
+.settings-steps li::marker {
+  color: var(--ink-2);
+}
+.settings-steps code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--sunken);
+  overflow-wrap: anywhere;
+}
+.settings-steps dl {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+.settings-steps dl > div {
+  display: grid;
+  grid-template-columns: 164px minmax(0, 1fr);
+  gap: 0 12px;
+}
+.settings-steps dt {
+  padding-top: 1px;
+  font-weight: 600;
+}
+.settings-steps dd {
+  color: var(--ink-2);
+}
+
+/* ---------- look ---------- */
+.settings-looks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+.settings-looks legend {
+  padding: 0 0 14px;
+}
+.settings-looks label {
+  position: relative;
+  cursor: pointer;
+}
+.settings-shot {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--r-m);
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--line-strong);
+  transition: box-shadow 0.15s;
+}
+.settings-looks label:hover .settings-shot {
+  box-shadow: 0 0 0 1px var(--ink-3);
+}
+.settings-looks input:checked + .settings-shot {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.settings-looks input:focus-visible + .settings-shot {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+.settings-lookname {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 18px;
+}
+.settings-tick {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--ink-3);
+}
+.settings-looks input:checked ~ .settings-lookname .settings-tick {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
+}
+
+/* A tiny copy of the app. Its colors come from the theme tokens set on it inline. */
+.settings-mini {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 24% minmax(0, 1fr);
+  background: var(--plane);
+}
+/* "Match my device" lays the dark half over the light one. */
+.settings-mini + .settings-mini {
+  clip-path: polygon(58% 0, 100% 0, 100% 100%, 42% 100%);
+}
+.settings-mini i,
+.settings-mini b {
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--line-strong);
+}
+.settings-mini-rail {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 12px 0 0 10px;
+}
+.settings-mini-rail i:first-child {
+  background: var(--ink);
+}
+.settings-mini-page {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 11px 10px 0;
+}
+.settings-mini-page > i {
+  flex: none;
+  width: 44%;
+  height: 7px;
+  background: var(--ink);
+}
+.settings-mini-page > span {
+  flex: 1;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 6px 6px 0 0;
+  background: var(--surface);
+}
+.settings-mini-page span i:nth-child(2) {
+  width: 66%;
+}
+.settings-mini-page b {
+  justify-self: end;
+  width: 32%;
+  height: 10px;
+  margin-top: 3px;
+  background: var(--accent);
+}
+
+/* ---------- demo switch ---------- */
+.settings-demo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.settings-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  min-height: 44px;
+  border-radius: var(--r-m);
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 550;
+}
+.settings-switch span {
+  min-width: 24px;
+  text-align: right;
+}
+.settings-switch i {
+  position: relative;
+  width: 46px;
+  height: 28px;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1.5px var(--ink-3);
+  transition: background 0.2s;
+}
+.settings-switch i::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--ink-3);
+  transition: transform 0.25s var(--ease), background 0.2s;
+}
+.settings-switch[aria-checked='true'] i {
+  background: var(--accent);
+  box-shadow: none;
+}
+.settings-switch[aria-checked='true'] i::after {
+  background: var(--on-accent);
+  transform: translateX(18px);
+}
+
+/* ---------- spending ---------- */
+.settings-totals {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 18px 0 16px;
+}
+.settings-totals dt {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.settings-totals dd {
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+.settings-table th:last-child,
+.settings-table td:last-child {
+  padding-right: 0;
+}
+.settings-table td {
+  vertical-align: middle;
+}
+.settings-cost {
+  white-space: nowrap;
+}
+.settings-who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.settings-who small {
+  display: none;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+/* ---------- start over ---------- */
+.settings-reset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 14px;
+}
+.settings-confirm {
+  margin-top: 12px;
+  padding: 16px;
+  border-radius: var(--r-m);
+  background: var(--bad-soft);
+}
+.settings-confirm > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+@media (max-width: 860px) {
+  .settings-panel {
+    padding: 0 16px;
+  }
+  .settings-panel > section {
+    padding: 22px 0 24px;
+  }
+  .settings-steps summary {
+    padding: 11px 0;
+  }
+}
+@media (max-width: 560px) {
+  .settings-test {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .settings-steps dl > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .settings-looks {
+    gap: 10px;
+  }
+  .settings-mini-rail {
+    padding-left: 7px;
+  }
+  .settings-mini-page {
+    padding-inline: 7px;
+  }
+  .settings-mini-page > span {
+    padding: 7px;
+  }
+  .settings-totals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* The number columns fold into one line under the name. */
+  .settings-wide {
+    display: none;
+  }
+  .settings-who small {
+    display: block;
+  }
+}

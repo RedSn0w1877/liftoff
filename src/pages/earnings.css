@@ -1,0 +1,240 @@
+.earnings .pagehead .tag,
+.earnings-realhead .tag {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+.earnings-hero {
+  display: grid;
+  grid-template-columns: 256px minmax(0, 1fr);
+  gap: 24px 40px;
+  padding: 24px;
+}
+.earnings-total p {
+  margin-top: 10px;
+  color: var(--ink-2);
+  font-size: 14.5px;
+}
+.earnings-figure {
+  display: block;
+  margin-top: 10px;
+  font-size: 54px;
+  font-weight: 650;
+  font-variant-numeric: proportional-nums;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+/* Same height as the chart, so switching views doesn't move the page. */
+.earnings-view .tablewrap {
+  height: 280px;
+}
+.earnings-key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 24px;
+  margin-top: 12px;
+}
+.earnings-key p,
+.earnings-small {
+  color: var(--ink-2);
+  font-size: 13.5px;
+}
+.earnings-facts {
+  grid-column: 1 / -1;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+}
+.earnings-facts strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.earnings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+  margin-top: 16px;
+}
+.earnings-split {
+  display: flex;
+  gap: 2px;
+  height: 24px;
+  margin-bottom: 12px;
+  border-radius: var(--r-s);
+  overflow: hidden;
+}
+.earnings-split span {
+  flex: 0 1 0;
+  transition: flex-grow 0.5s var(--ease);
+}
+.earnings-plans tbody th {
+  position: static;
+  padding: 10px 12px 10px 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+}
+.earnings-plans .swatch {
+  display: inline-block;
+  margin-right: 9px;
+}
+.earnings-plans tr > :last-child {
+  padding-right: 0;
+}
+.earnings-plans + .earnings-small {
+  margin-top: 12px;
+}
+.earnings-paid li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 0;
+  font-size: 14.5px;
+}
+.earnings-paid p {
+  min-width: 0;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.earnings-paid strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.earnings-paid time {
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+.earnings-real {
+  margin-top: 40px;
+}
+.earnings-realhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-bottom: 14px;
+}
+.earnings-realhead h2 {
+  font-size: 20px;
+}
+.earnings-bill {
+  display: grid;
+  grid-template-columns: 256px minmax(0, 1fr);
+  gap: 24px 40px;
+  padding: 4px;
+}
+.earnings-spent {
+  font-size: 34px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.earnings-bill .earnings-small {
+  margin-top: 10px;
+}
+.earnings-people {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+.earnings-people li {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 150px) minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 12px;
+}
+.earnings-name {
+  font-weight: 600;
+  font-size: 14.5px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.earnings-other {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 28%;
+  background: var(--sunken);
+  color: var(--ink-2);
+}
+.earnings-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+/* The longest bar stops 136px short, which leaves room for its label. */
+.earnings-bar i {
+  flex: none;
+  width: calc((100% - 136px) * var(--part));
+  min-width: 3px;
+  height: 18px;
+  border-radius: 0 4px 4px 0;
+  background: var(--series-1);
+  transition: width 0.5s var(--ease);
+}
+.earnings-bar strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+@media (max-width: 1040px) {
+  .earnings-hero,
+  .earnings-bill {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .earnings-total p {
+    max-width: 56ch;
+  }
+}
+@media (max-width: 860px) {
+  .earnings-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .earnings-hero {
+    padding: 18px 16px;
+  }
+  .earnings .seg button {
+    min-height: 44px;
+  }
+}
+@media (max-width: 640px) {
+  .earnings .pagehead .actions {
+    width: 100%;
+  }
+  .earnings .pagehead .seg {
+    width: 100%;
+  }
+  .earnings .pagehead .seg button {
+    flex: 1;
+    text-align: center;
+  }
+  .earnings-figure {
+    font-size: 52px;
+  }
+  .earnings-view .table :is(th, td) {
+    padding-right: 8px;
+  }
+  .earnings-facts span {
+    display: block;
+  }
+  .earnings-facts span + span {
+    margin-top: 6px;
+  }
+  .earnings-people li {
+    grid-template-columns: 36px minmax(0, 1fr);
+  }
+  .earnings-people li > :first-child {
+    grid-row: span 2;
+  }
+  .earnings-bar i {
+    height: 14px;
+  }
+}

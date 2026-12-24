@@ -1,0 +1,431 @@
+.work-add {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px auto;
+  gap: 8px;
+}
+.work-add .btn {
+  min-height: 42px;
+}
+
+/* Who to show. The picked portrait opens up to show its name. */
+.work-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 14px 0 26px -4px;
+}
+.work-filter button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  max-width: 180px;
+  min-height: 40px;
+  padding: 4px;
+  border-radius: 13px;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.15s, color 0.15s;
+}
+.work-filter button:hover {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  color: var(--ink);
+}
+.work-filter button[aria-pressed='true'] {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--ink);
+  color: var(--ink);
+  padding-right: 12px;
+}
+.work-filter button > span:last-child:not(.face) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.work-filter .work-all {
+  padding: 4px 12px;
+}
+
+.work-switch {
+  display: none;
+}
+
+/* Columns bleed out by their own padding, so tiles line up with the page edge. */
+.work-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 -8px;
+}
+.work-col {
+  min-height: 260px;
+  padding: 10px 8px 12px;
+  border-radius: var(--r-l);
+  outline: 2px dashed transparent;
+  outline-offset: -2px;
+  transition: background 0.18s, outline-color 0.18s;
+}
+.work-col:focus-visible {
+  outline: 2px solid var(--focus);
+}
+.work-board[data-dragging] {
+  cursor: grabbing;
+}
+.work-board[data-dragging] .work-col {
+  outline-color: var(--line-strong);
+}
+.work-board .work-col[data-over] {
+  background: var(--accent-soft);
+  outline-color: var(--ink);
+}
+.work-colhead {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 0 4px 12px;
+}
+.work-colhead .num {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.work-hint {
+  margin-left: auto;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.work-nice {
+  color: var(--good);
+  animation: work-rise 0.5s var(--ease);
+}
+.work-col ul {
+  display: grid;
+  gap: 10px;
+}
+.work-none {
+  padding: 4px;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.work-demo {
+  margin-top: 24px;
+  color: var(--ink-2);
+  font-size: 13.5px;
+}
+
+.work-task {
+  position: relative;
+  min-width: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--lift);
+  transition: transform 0.28s var(--ease), box-shadow 0.2s;
+}
+.work-task[data-dragging] {
+  z-index: 5;
+  box-shadow: var(--pop);
+  transition: box-shadow 0.2s;
+}
+.work-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.work-top h3 {
+  flex: 1;
+  min-width: 0;
+  padding-top: 2px;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.work-top .iconbtn {
+  flex: none;
+  margin: -4px -8px 0 0;
+}
+.work-check {
+  position: relative;
+  flex: none;
+  padding-top: 2px;
+  color: var(--good);
+}
+.work-age {
+  margin-top: 2px;
+  color: var(--ink-2);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.work-task .work-ask {
+  max-width: 100%;
+  margin: 6px 0 0 -10px;
+  padding: 4px 10px;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.work-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 8px;
+  margin-top: 10px;
+}
+.work-who {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 34px;
+  margin-left: -4px;
+  padding: 4px 8px 4px 4px;
+  border-radius: var(--r-m);
+  font-size: 14px;
+  color: var(--ink-2);
+  transition: background 0.15s;
+}
+.work-who:hover {
+  background: var(--hover);
+}
+.work-who:has(select:focus-visible) {
+  outline: 2px solid var(--focus);
+}
+.work-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
+  font-weight: 550;
+}
+.work-who select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  /* Under 16px, iPhones zoom in on tap. */
+  font-size: 16px;
+}
+.work-nobody {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 28%;
+  border: 1.5px dashed var(--line-strong);
+}
+.work-menu {
+  display: grid;
+  margin: 10px -8px -6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+.work-menu .btn {
+  justify-content: flex-start;
+  padding: 0 8px;
+}
+.work-menu .btn.danger {
+  color: var(--bad);
+}
+.work-sure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.work-sure p {
+  flex: 1 1 100%;
+  font-weight: 550;
+}
+
+/* A task landing in Done: soft green wash, the check pops, one ring goes out. */
+.work-task[data-landed] {
+  animation: work-land 1.3s var(--ease);
+}
+.work-task[data-landed] .work-check svg {
+  animation: work-pop 0.55s var(--ease);
+}
+.work-task[data-landed] .work-check::after {
+  content: '';
+  position: absolute;
+  inset: 2px 0 0;
+  border-radius: 50%;
+  border: 2px solid var(--good);
+  opacity: 0;
+  animation: work-ring 0.8s var(--ease) 0.08s;
+}
+@keyframes work-land {
+  0% {
+    transform: translateY(-6px);
+    background: var(--good-soft);
+  }
+  35% {
+    transform: none;
+    background: var(--good-soft);
+  }
+}
+@keyframes work-pop {
+  0% {
+    transform: scale(0.3) rotate(-30deg);
+  }
+  55% {
+    transform: scale(1.18);
+  }
+}
+@keyframes work-ring {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+@keyframes work-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* On desktop you can see the task move, so the notice is only for screen readers. */
+@media (min-width: 861px) {
+  .work-task .btn {
+    min-height: 34px;
+    padding-inline: 11px;
+    font-size: 14px;
+  }
+  .work-task .work-ask {
+    padding-inline: 10px;
+  }
+  .work-menu .btn {
+    padding-inline: 8px;
+  }
+  .work-top .iconbtn {
+    width: 32px;
+    height: 32px;
+  }
+  .work-notice {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  /* Out of tab order and sight here, since every column is already showing. */
+  .work-notice button {
+    display: none;
+  }
+}
+@media (min-width: 861px) and (pointer: fine) {
+  .work-task {
+    cursor: grab;
+    user-select: none;
+  }
+  .work-task[data-dragging] {
+    cursor: grabbing;
+  }
+}
+
+@media (max-width: 860px) {
+  .work-add {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .work-add input {
+    grid-column: 1 / -1;
+  }
+  .work-add .btn {
+    min-height: 46px;
+  }
+  /* One row that scrolls on its own, out to the screen edges. */
+  .work-filter {
+    flex-wrap: nowrap;
+    margin: 12px -16px;
+    padding: 4px 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .work-filter button {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 6px;
+  }
+  .work-switch {
+    display: block;
+    margin-bottom: 12px;
+  }
+  .work-switch .seg {
+    display: flex;
+  }
+  .work-switch .seg button {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 0 8px;
+    text-align: center;
+  }
+  .work-board {
+    display: block;
+    margin: 0;
+  }
+  .work-col {
+    display: none;
+    min-height: 0;
+    padding: 0;
+  }
+  .work-col[data-shown] {
+    display: block;
+  }
+  /* The switch right above already says the name and count. */
+  .work-colhead {
+    display: none;
+  }
+  .work-none {
+    padding: 28px 12px;
+    text-align: center;
+    font-size: 15px;
+  }
+  .work-who {
+    min-height: 44px;
+  }
+  .work-notice > div {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: calc(var(--tabbar) + 12px);
+    z-index: 15;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 48px;
+    padding: 2px 4px 2px 16px;
+    border-radius: 12px;
+    background: var(--ink);
+    color: var(--plane);
+    font-size: 14.5px;
+    font-weight: 550;
+    animation: work-rise 0.3s var(--ease);
+  }
+  .work-notice button {
+    min-height: 44px;
+    padding: 0 12px;
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .work-notice button:focus-visible {
+    outline-color: var(--plane);
+    outline-offset: -4px;
+  }
+}

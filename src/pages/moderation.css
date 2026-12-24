@@ -1,0 +1,494 @@
+/* The reported post is the only card. The queue and the decisions sit right on the page around it. */
+.moderation .tag {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.moderation-panes {
+  display: grid;
+  grid-template-columns: clamp(220px, 34%, 350px) minmax(0, 1fr);
+  align-items: start;
+  gap: 28px;
+  margin-top: 16px;
+}
+
+/* ---------- queue ---------- */
+.moderation-queue {
+  position: sticky;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: calc(100dvh - 40px);
+}
+.moderation-queue ul {
+  display: grid;
+  gap: 2px;
+  min-height: 0;
+  overflow-y: auto;
+}
+.moderation-queue li {
+  min-width: 0;
+}
+.moderation-row {
+  display: grid;
+  gap: 3px;
+  padding: 12px 14px;
+  border-radius: var(--r-m);
+  font-size: 14px;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.moderation-row:hover {
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+.moderation-row[aria-current] {
+  background: var(--surface);
+}
+.moderation-row:focus-visible {
+  outline-offset: -2px;
+}
+.moderation-row-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.moderation-row-top strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 650;
+}
+.moderation-row-top time {
+  flex: none;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.moderation-preview {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+.moderation-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 3px;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.moderation-row-meta > :first-child {
+  margin-right: auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.moderation-row-meta b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.moderation-none {
+  padding: 12px 14px;
+  color: var(--ink-2);
+}
+.moderation-keys {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-left: 14px;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.moderation kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  font: 600 12px/1 var(--font);
+}
+
+/* ---------- one report ---------- */
+.moderation-detail {
+  min-width: 0;
+}
+.moderation-back {
+  display: none;
+}
+.moderation-report {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  animation: moderation-in 0.28s var(--ease);
+}
+@keyframes moderation-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.moderation-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding-top: 8px;
+}
+.moderation-title h2 {
+  min-width: 0;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+  outline: none;
+  scroll-margin-top: 72px;
+}
+.moderation-post {
+  padding: 24px;
+}
+.moderation-post header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.moderation-post header > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.moderation-post header strong {
+  font-size: 16px;
+  font-weight: 650;
+}
+.moderation-post header p {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.moderation-mono {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 28%;
+  background: var(--floor);
+  color: var(--ink-2);
+  font-size: 18px;
+  font-weight: 650;
+}
+.moderation-text {
+  max-width: 62ch;
+  margin-top: 18px;
+  font-size: 18px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Taking a post down sits apart from the two softer calls. */
+.moderation-calls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.moderation-calls .btn {
+  min-height: 46px;
+  padding: 0 16px;
+}
+.moderation-calls [data-call='removed'] {
+  margin-left: auto;
+  background: var(--bad);
+  color: var(--surface);
+  box-shadow: none;
+}
+.moderation-calls [data-call='removed']:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--bad) 88%, var(--ink));
+}
+.moderation-hint {
+  margin-top: 10px;
+  color: var(--ink-2);
+  font-size: 13.5px;
+}
+.moderation-outcome {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.moderation-outcome.good {
+  color: var(--good);
+}
+.moderation-outcome.warn {
+  color: var(--warn);
+}
+.moderation-outcome.bad {
+  color: var(--bad);
+}
+.moderation-decided {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.moderation-decided .moderation-outcome {
+  font-size: 18px;
+}
+.moderation-decided .moderation-outcome svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* ---------- second opinion ---------- */
+.moderation-ask {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 4px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-strong);
+}
+/* Stays in the page so screen readers hear the answer, but takes no gap while empty. */
+.moderation-ask [role='status']:empty {
+  margin-bottom: -14px;
+}
+.moderation-ask .note p {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.moderation-askrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.moderation-askrow .input {
+  flex: 0 1 320px;
+  min-width: min(200px, 100%);
+  text-overflow: ellipsis;
+}
+.moderation-askrow .btn {
+  min-height: 42px;
+}
+.moderation-opinion {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.moderation-opinion > div {
+  min-width: 0;
+  max-width: 62ch;
+  overflow-wrap: anywhere;
+}
+.moderation-opinion h3 {
+  font-size: 16px;
+}
+.moderation-opinion h3 .moderation-outcome {
+  margin-right: 6px;
+  vertical-align: -3px;
+}
+.moderation-opinion p {
+  margin-top: 4px;
+}
+.moderation-opinion .moderation-waiting {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 48px;
+  margin: 0;
+  color: var(--ink-2);
+}
+.moderation-waiting svg {
+  animation: moderation-spin 0.9s linear infinite;
+}
+@keyframes moderation-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- all clear ---------- */
+.moderation-clear {
+  display: grid;
+  justify-items: center;
+  margin-top: 16px;
+  padding: 64px 20px;
+  text-align: center;
+}
+.moderation-clear h2 {
+  margin-top: 20px;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+}
+.moderation-clear p {
+  margin-top: 6px;
+  color: var(--ink-2);
+}
+.moderation-clear-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+.moderation-tick {
+  stroke-dasharray: 1;
+  animation: moderation-tick 0.5s 0.1s var(--ease) backwards;
+}
+@keyframes moderation-tick {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* ---------- undo + form ---------- */
+.moderation-toastwrap {
+  position: fixed;
+  left: var(--rail);
+  right: 0;
+  bottom: calc(var(--tabbar) + 16px);
+  z-index: 15;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+  pointer-events: none;
+}
+.moderation-toast {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 440px;
+  padding: 4px 6px 4px 18px;
+  border-radius: var(--r-l);
+  background: var(--ink);
+  color: var(--plane);
+  box-shadow: var(--pop);
+  pointer-events: auto;
+  animation: moderation-in 0.3s var(--ease);
+}
+.moderation-toast span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.moderation-toast button {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--r-m);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.moderation-toast button:hover {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+.moderation-toast button:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -3px;
+}
+.moderation-form {
+  display: grid;
+  gap: 18px;
+}
+.moderation-form .input[aria-invalid='true'] {
+  border-color: var(--bad);
+}
+.moderation-bad {
+  color: var(--bad);
+  font-size: 13.5px;
+}
+
+/* On a phone the list and the report are two separate screens. */
+@media (max-width: 860px) {
+  .moderation[data-view='report'] .moderation-top,
+  .moderation[data-view='report'] .moderation-queue,
+  .moderation[data-view='list'] .moderation-detail,
+  .moderation kbd,
+  .moderation-keys {
+    display: none;
+  }
+  .moderation-panes {
+    display: block;
+  }
+  .moderation[data-view='report'] .moderation-panes {
+    margin-top: -8px;
+    /* Room to scroll the last buttons clear of the undo bar. */
+    padding-bottom: 64px;
+  }
+  .moderation-top .seg {
+    display: flex;
+  }
+  .moderation-top .seg button {
+    flex: 1;
+    min-height: 44px;
+    text-align: center;
+  }
+  .moderation-queue {
+    position: static;
+    max-height: none;
+  }
+  .moderation-queue ul {
+    gap: 0;
+    overflow: hidden;
+    border-radius: var(--r-l);
+    background: var(--surface);
+  }
+  .moderation-queue li + li {
+    border-top: 1px solid var(--line);
+  }
+  .moderation-row {
+    padding: 14px 16px;
+    border-radius: 0;
+  }
+  .moderation-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding-right: 12px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .moderation-title {
+    padding-top: 0;
+  }
+  .moderation-report {
+    gap: 16px;
+  }
+  .moderation-post {
+    padding: 18px 16px 20px;
+  }
+  .moderation-text {
+    margin-top: 14px;
+    font-size: 17px;
+  }
+  .moderation-calls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .moderation-calls .btn {
+    min-height: 52px;
+    padding: 0 10px;
+  }
+  .moderation-calls [data-call='removed'] {
+    grid-column: 1 / -1;
+    margin: 8px 0 0;
+  }
+  .moderation-askrow {
+    flex-direction: column;
+  }
+  .moderation-askrow .input {
+    flex: none;
+  }
+  .moderation-askrow .btn {
+    min-height: 48px;
+  }
+  .moderation-clear {
+    padding: 44px 16px;
+  }
+  .moderation-toastwrap {
+    left: 0;
+  }
+}

@@ -1,0 +1,506 @@
+/* ---------- roster ---------- */
+.crew-filter {
+  margin-bottom: 14px;
+}
+.crew-list {
+  container-type: inline-size;
+  padding: 6px;
+}
+.crew-row,
+.crew-cols {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1.3fr) 76px minmax(0, 1.5fr) 92px 92px;
+  align-items: center;
+  column-gap: 18px;
+  padding: 12px 14px;
+}
+.crew-cols {
+  padding-block: 10px 8px;
+  color: var(--ink-2);
+  font-size: 13.5px;
+}
+.crew-cols span:first-child {
+  grid-column: 1 / 3;
+}
+.crew-row {
+  position: relative;
+  border-radius: var(--r-m);
+  font-size: 14.5px;
+  transition: background 0.15s;
+}
+.crew-row + .crew-row::before {
+  content: '';
+  position: absolute;
+  inset: 0 14px auto;
+  border-top: 1px solid var(--line);
+}
+.crew-row:hover {
+  background: var(--hover);
+}
+.crew-who {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.crew-who span {
+  color: var(--ink-2);
+}
+.crew-name {
+  font-size: 15.5px;
+  font-weight: 650;
+  line-height: 1.35;
+  text-decoration: none;
+}
+/* The name's link covers the whole row. Chat sits above it. */
+.crew-name::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-m);
+}
+.crew-name:focus-visible {
+  outline: none;
+}
+.crew-name:focus-visible::after {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.crew-meta {
+  display: contents;
+}
+.crew-status {
+  display: grid;
+  min-width: 0;
+}
+.crew-status b {
+  font-weight: 550;
+}
+.crew-status span {
+  color: var(--ink-2);
+  font-size: 13.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.crew-chat {
+  position: relative;
+  z-index: 1;
+}
+
+@container (max-width: 720px) {
+  .crew-cols {
+    display: none;
+  }
+  .crew-row {
+    grid-template-columns: 48px minmax(0, 1fr) 44px;
+    column-gap: 14px;
+    padding: 12px 8px;
+  }
+  .crew-row + .crew-row::before {
+    inset: 0 8px auto 70px;
+  }
+  .crew-who {
+    align-self: end;
+  }
+  .crew-meta {
+    grid-column: 2;
+    grid-row: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    margin-top: 3px;
+    color: var(--ink-2);
+    font-size: 13.5px;
+  }
+  .crew-status {
+    order: -1;
+  }
+  .crew-status b {
+    color: var(--ink);
+  }
+  .crew-status span {
+    display: none;
+  }
+  .crew-row .face,
+  .crew-chat {
+    grid-row: 1 / 3;
+  }
+  .crew-chat {
+    grid-column: 3;
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+  .crew-chat span {
+    display: none;
+  }
+}
+
+/* ---------- inside the sheets ---------- */
+.crew-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+.crew-plain {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+.crew-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+.crew-plain > legend:not(.sr) {
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.crew-fields .seg {
+  justify-self: start;
+}
+.crew-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 132px;
+  gap: 12px;
+  align-items: start;
+}
+.crew-fields .input[aria-invalid='true'] {
+  border-color: var(--bad);
+}
+.crew-error {
+  color: var(--bad);
+  font-size: 13.5px;
+  font-weight: 550;
+}
+.crew-traits,
+.crew-ideas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.crew-traits button,
+.crew-ideas button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 5px 11px;
+  border-radius: var(--r-m);
+  background: var(--sunken);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  transition: background 0.15s;
+}
+.crew-traits button:hover:not(:disabled),
+.crew-ideas button:hover:not(:disabled) {
+  background: var(--line);
+}
+.crew-ideas button:disabled {
+  opacity: 0.5;
+}
+.crew-traits svg {
+  color: var(--ink-2);
+}
+.crew-models {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-m);
+  overflow: hidden;
+}
+.crew-models label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 10px;
+  min-height: 46px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 14.5px;
+  transition: background 0.15s;
+}
+.crew-models label + label {
+  border-top: 1px solid var(--line);
+}
+.crew-models label:hover,
+.crew-models label:has(:checked) {
+  background: var(--sunken);
+}
+.crew-models input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--ink);
+}
+.crew-models strong {
+  font-weight: 500;
+}
+.crew-models :checked + strong {
+  font-weight: 650;
+}
+.crew-models span {
+  margin-left: auto;
+  color: var(--ink-2);
+}
+.crew-foot {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.crew-foot [role='status'] {
+  margin-right: auto;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+/* ---------- summon ---------- */
+.crew-wish {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.crew-wish .btn[aria-disabled='true'] {
+  cursor: progress;
+}
+.crew-spin {
+  animation: crew-spin 0.9s linear infinite;
+}
+@keyframes crew-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.crew-stagewrap {
+  margin-bottom: 24px;
+  scroll-margin-top: 4px;
+}
+/* Same desk as the office floor. The screen turns on once this person is ready to go. */
+.crew-stage {
+  display: grid;
+  justify-items: center;
+  padding: 18px 16px 16px;
+  border-radius: var(--r-l);
+  background: var(--floor);
+  text-align: center;
+  overflow: hidden;
+}
+.crew-desk {
+  position: relative;
+  width: 196px;
+  height: 66px;
+  border-radius: 10px;
+  background: var(--desk);
+  box-shadow: inset 0 0 0 1px var(--desk-edge);
+}
+.crew-screen,
+.crew-keys {
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+  border-radius: 2px;
+}
+.crew-screen {
+  top: 10px;
+  width: 76px;
+  height: 8px;
+  background: var(--desk-edge);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.crew-keys {
+  top: 26px;
+  width: 46px;
+  height: 7px;
+  background: var(--floor-line);
+}
+.crew-stage[data-ready='true'] .crew-screen {
+  background: var(--accent);
+  box-shadow: 0 6px 16px 2px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.crew-sitter {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  max-width: 100%;
+  margin-top: -22px;
+  overflow-wrap: anywhere;
+}
+.crew-sitter .face svg {
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--floor);
+  transition: filter 0.4s;
+}
+.crew-stage[data-dreaming='true'] .face svg {
+  filter: grayscale(1) opacity(0.55);
+}
+.crew-sitter strong {
+  margin-top: 10px;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+.crew-sitter > span:last-child {
+  color: var(--ink-2);
+  font-size: 14.5px;
+}
+.crew-stage .btn {
+  margin-top: 14px;
+}
+
+/* The arrival: they roll up to the desk, the name lands, the screen comes on, then the form fills top to bottom. */
+@media (prefers-reduced-motion: no-preference) {
+  .crew-arrive .face {
+    animation: crew-sit 0.7s var(--ease) backwards;
+  }
+  .crew-arrive strong {
+    animation: crew-up 0.5s var(--ease) 0.22s backwards;
+  }
+  .crew-arrive > span:last-child {
+    animation: crew-up 0.5s var(--ease) 0.3s backwards;
+  }
+  .crew-stage[data-ready='true']:has(.crew-arrive) .crew-screen {
+    transition-delay: 0.45s;
+  }
+  .crew-landed > * {
+    animation: crew-up 0.5s var(--ease) 0.3s backwards;
+  }
+  .crew-landed > :nth-child(3) {
+    animation-delay: 0.36s;
+  }
+  .crew-landed > :nth-child(4) {
+    animation-delay: 0.42s;
+  }
+  .crew-landed > :nth-child(5) {
+    animation-delay: 0.48s;
+  }
+  .crew-landed > :nth-child(n + 6) {
+    animation-delay: 0.54s;
+  }
+  .crew-landed .crew-traits li {
+    animation: crew-pop 0.4s var(--ease) 0.6s backwards;
+  }
+  .crew-landed .crew-traits li:nth-child(2) {
+    animation-delay: 0.68s;
+  }
+  .crew-landed .crew-traits li:nth-child(3) {
+    animation-delay: 0.76s;
+  }
+}
+@keyframes crew-sit {
+  from {
+    transform: translateY(64px) scale(0.82);
+    opacity: 0;
+  }
+}
+@keyframes crew-up {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+}
+@keyframes crew-pop {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+}
+
+/* ---------- profile ---------- */
+.crew-top {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.crew-top > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.crew-top h3 {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+.crew-top p {
+  margin: 2px 0 10px;
+  color: var(--ink-2);
+}
+.crew-facts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-block: 14px;
+  border-block: 1px solid var(--line);
+}
+.crew-facts dt {
+  color: var(--ink-2);
+  font-size: 13.5px;
+}
+.crew-facts dd {
+  font-weight: 650;
+}
+.crew-work {
+  display: grid;
+  gap: 8px;
+}
+.crew-work li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+}
+.crew-work li span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.crew-letgo {
+  justify-self: start;
+}
+.crew-confirm {
+  display: grid;
+  gap: 4px;
+  padding: 16px;
+  border-radius: var(--r-m);
+  background: var(--bad-soft);
+  overflow-wrap: anywhere;
+}
+.crew-confirm > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+@media (max-width: 860px) {
+  .crew-filter .seg {
+    display: flex;
+  }
+  /* Tight enough that all six fit at 360px. */
+  .crew-filter .seg button {
+    flex: 1 0 auto;
+    min-height: 44px;
+    padding: 0 6px;
+    font-size: 13.5px;
+    text-align: center;
+  }
+  .crew-fields .seg {
+    display: flex;
+    justify-self: stretch;
+  }
+  .crew-fields .seg button {
+    flex: 1;
+    min-height: 44px;
+    text-align: center;
+  }
+  .crew-traits button,
+  .crew-ideas button {
+    min-height: 44px;
+  }
+  .crew-models label {
+    min-height: 50px;
+  }
+}

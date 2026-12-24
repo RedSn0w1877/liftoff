@@ -1,0 +1,286 @@
+/* The floor is a plan view: rooms share walls, desks sit inside, and a screen lights up when someone's working. */
+.floor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--r-l);
+  background: var(--floor-line);
+  overflow: hidden;
+}
+.room {
+  flex: 1 1 172px;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 14px 18px;
+  background: var(--floor);
+  text-decoration: none;
+}
+.room:first-child {
+  border-top-left-radius: 11px;
+}
+.room h2 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.desks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  padding-top: 12px;
+}
+.desk {
+  flex: 0 1 148px;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  text-decoration: none;
+  border-radius: var(--r-m);
+}
+.desk-top {
+  position: relative;
+  width: 100%;
+  max-width: 140px;
+  height: 58px;
+  border-radius: 9px;
+  background: var(--desk);
+  box-shadow: inset 0 0 0 1px var(--desk-edge);
+  transition: box-shadow 0.2s, transform 0.3s var(--ease);
+}
+.desk:hover .desk-top {
+  box-shadow: inset 0 0 0 2px var(--ink);
+  transform: translateY(-2px);
+}
+.screen {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 52px;
+  height: 7px;
+  margin-left: -26px;
+  border-radius: 2px;
+  background: var(--desk-edge);
+}
+.desk[data-status='busy'] .screen {
+  background: var(--accent);
+  box-shadow: 0 5px 12px 1px color-mix(in srgb, var(--accent) 55%, transparent);
+  animation: typing 2.6s ease-in-out infinite;
+}
+@keyframes typing {
+  50% {
+    opacity: 0.62;
+  }
+}
+.keys {
+  position: absolute;
+  top: 23px;
+  left: 50%;
+  width: 34px;
+  height: 7px;
+  margin-left: -17px;
+  border-radius: 2px;
+  background: var(--floor-line);
+}
+.mug {
+  position: absolute;
+  top: 18px;
+  right: 14px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2.5px solid var(--desk-edge);
+}
+.desk .face {
+  margin-top: -20px;
+  transition: transform 0.3s var(--ease);
+}
+.desk .face svg {
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--floor);
+}
+.desk .face i {
+  border-color: var(--floor);
+}
+.desk[data-status='away'] .face svg {
+  filter: grayscale(0.85) brightness(0.88);
+}
+.desk:hover .face {
+  transform: translateY(-2px);
+}
+.desk strong {
+  margin-top: 8px;
+  font-size: 14.5px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.desk-task {
+  margin-top: 2px;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.spare {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-2);
+  transition: background 0.2s;
+}
+.spare strong {
+  margin-top: 12px;
+  color: var(--ink);
+  font-size: 14.5px;
+}
+.spare-desk {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 140px;
+  height: 58px;
+  border-radius: 9px;
+  border: 1.5px dashed var(--line-strong);
+  color: var(--ink-2);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.spare:hover .spare-desk {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px 0;
+  margin-top: 16px;
+}
+.numbers > div + div {
+  padding-left: 24px;
+  border-left: 1px solid var(--line);
+}
+.numbers dt {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.numbers dd {
+  font-size: 27px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+.numbers dt .tag,
+.latest .tag {
+  padding: 0 6px;
+  font-size: 12px;
+}
+.numbers > div > span {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.office-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 36px 0 14px;
+}
+.office-filter h2 {
+  font-size: 20px;
+}
+.office-filter .tag {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.office-filter .seg {
+  margin-left: auto;
+}
+.office-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.latest {
+  grid-column: 1 / -1;
+}
+.latest ol {
+  columns: 2;
+  column-gap: 40px;
+}
+.latest li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 0;
+  break-inside: avoid;
+  font-size: 14.5px;
+}
+.latest strong {
+  font-weight: 600;
+}
+.latest p {
+  color: var(--ink-2);
+}
+.latest p strong {
+  color: var(--ink);
+}
+.latest time {
+  color: var(--ink-2);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 1000px) {
+  .office-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .room {
+    flex: 1 1 calc(50% - 4px);
+    padding: 12px 10px 16px;
+  }
+  .numbers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 0;
+  }
+  .numbers > div:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .numbers > div:nth-child(even) {
+    padding-left: 16px;
+  }
+  .numbers dd {
+    font-size: 23px;
+  }
+  .office-filter .seg {
+    margin-left: 0;
+    width: 100%;
+  }
+  .office-filter .seg button {
+    flex: 1;
+    text-align: center;
+  }
+  .latest ol {
+    columns: 1;
+  }
+  .more {
+    min-height: 44px;
+  }
+}
